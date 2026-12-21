@@ -12,6 +12,21 @@ To install the latest version follow this link:
 If you just want to run a node, there are no extra actions necessary. Install the DAppNodePackage as usual.
 Once the node is running you will see the sync status on the Dashboard.
 
+### Connecting to the IDChain network
+The peer list built into this package is out of date, and updating the package doesn't refresh it: an installed package keeps the list from its first install. Instead, give your node three nodes that always accept connections as bootnodes: a validator's node, idchain.one's node and the IDChain explorer's node. Your node connects to them at startup and finds the rest of the network through them. The setting is part of the package's config, so it stays through restarts and package updates.
+
+Add them if your node stops getting new blocks or has fewer than 3 peers. To see the peer count, run `geth attach http://idchain.public.dappnode:8545` and then `net.peerCount`.
+
+On http://my.dappnode/#/packages/idchain.public.dappnode.eth/config, add this to the end of `$EXTRA_OPTS`, after a space, keeping everything already there:
+
+```
+--bootnodes enode://dd7ceff615e0eccc44ebd32df7c03a9591e4b2abd78cd9a5af900e3cbf43707fab66c12d7bfad3e327555b3d8a901cc7a97ab53dd2d5125251b35b2ba4f98560@5.222.134.232:30329,enode://bbee24e56b5e1af786fa723641bf0b22b5334818e1479ec69a69765a9be2fd81b09e59272679bf6fdb4d0cf3d7646dd8293d7a7c29c844543c82381a349b5524@167.71.211.3:30330,enode://dafffbee7cf2ca735678dc89e1c1efde19b6e8edaef9edcf7fdd3c2c67f5b61db6d2578773ed27dc8127aaa833733990a1736f5142194e06659afb45ac8ae058@64.227.116.226:30329
+```
+
+Save, and the package restarts and connects to these three nodes.
+
+If one of these nodes changes address, take its new enode from https://idchain.one/files/static-nodes.json, which lists every current IDChain node. Validators should also follow [Keeping Validators Connected](https://github.com/IDChain-eth/IDChain/wiki/Joining-the-IDChain-Network#keeping-validators-connected) in the IDChain wiki, which says what to do when a validator's address changes or the chain stops.
+
 ### Connecting to your IDChain instance
 The rpc API of your personal IDChain node is available via:
  - http: `http://idchain.public.dappnode:8545`
